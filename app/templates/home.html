@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            animation: fadeIn 1.2s ease;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            color: #00fff2;
+            margin-bottom: 25px;
+            text-shadow: 0 0 8px #00fff2;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: #00eaff;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 8px #00fff2;
+            border-color: #00fff2;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            font-size: 16px;
+            background: #00fff2;
+            cursor: pointer;
+            font-weight: 600;
+            color: #0f0c29;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #04dcd0;
+            box-shadow: 0 0 12px #00fff2;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        ul li {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+        }
+
+        ul li:hover {
+            transform: translateX(8px);
+            box-shadow: 0 0 12px #00fff2;
+            border-color: #00fff2;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #00fff2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px #00fff2;
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Registration</h2>
+
+        <form method="post" action="">
+            {% csrf_token %}
+            <label for="name">Enter Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <h3 style="margin-top: 30px; text-shadow: 0 0 8px cyan;">Saved Students</h3>
+
+        <ul>
+            {% for s in students %}
+            <li>{{ s.name }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'teacher' %}">➜ Go to Teacher Page</a>
+    </div>
+
+</body>
+
+</html>
